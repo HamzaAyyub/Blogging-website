@@ -1,0 +1,10 @@
+import express from "express";
+import { createCategory, getAllCategories, getCategoryById, updateCategory, deleteCategory } from "../controllers/category.js";
+import { AuthenticateUser, AuthorizeRole } from "../middleware/middleware.js";
+const routes = express.Router();
+routes.post("/create/category", AuthenticateUser, AuthorizeRole("admin"), createCategory);
+routes.get("/get/category", getAllCategories);
+routes.get("/get/category/:id", getCategoryById);
+routes.put("/update/category/:id", AuthenticateUser, AuthorizeRole("admin"), updateCategory);
+routes.delete("/delete/category/:id", AuthenticateUser, AuthorizeRole("admin"), deleteCategory);
+export default routes;

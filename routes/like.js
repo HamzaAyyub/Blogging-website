@@ -1,0 +1,10 @@
+import express from "express";
+import { likePost, unlikePost, getLikesByPost } from "../controllers/like.js";
+import { AuthenticateUser } from "../middleware/middleware.js";
+const routes = express.Router();
+routes.post("/create/like", AuthenticateUser, likePost);
+routes.delete("/delete/like", AuthenticateUser, unlikePost); 
+routes.get("/get/like/:postid", getLikesByPost);
+routes.get("/get/like/:postId", getLikesByPost); 
+routes.get("/get/like", getLikesByPost); 
+export default routes;

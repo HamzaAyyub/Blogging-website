@@ -1,0 +1,10 @@
+import express from "express";
+import { createComment, getCommentsByPost, deleteComment, updateComment } from "../controllers/comment.js";
+import { AuthenticateUser } from "../middleware/middleware.js";
+const routes = express.Router();
+routes.post("/create/comment", AuthenticateUser, createComment);
+routes.get("/get/comments", getCommentsByPost);
+routes.get("/get/comments/:postid", getCommentsByPost);
+routes.put("/update/comment/:id", AuthenticateUser, updateComment);
+routes.delete("/delete/comment/:id", AuthenticateUser, deleteComment);
+export default routes;

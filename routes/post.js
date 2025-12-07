@@ -1,0 +1,11 @@
+import express from "express";
+import { createPost, getAllPosts, getPostById, updatePost,  deletePost } from "../controllers/post.js";
+import { AuthenticateUser } from "../middleware/middleware.js";
+import { upload } from "../utils/multer.js";
+const routes= express.Router();
+routes.post("/create/post", AuthenticateUser, upload.single("image"), createPost);
+routes.get("/get/posts", getAllPosts);
+routes.get("/get/post/:id",AuthenticateUser, getPostById);
+routes.put("/update/post/:id", AuthenticateUser, upload.single("image"), updatePost);
+routes.delete("/delete/post/:id", AuthenticateUser, deletePost);
+export default routes;
